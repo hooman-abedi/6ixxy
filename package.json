@@ -1,0 +1,14 @@
+{
+  "name": "6ixxy",
+  "private": true,
+  "version": "0.0.1",
+  "description": "6ixxy vape shop - backend API, website, and mobile app monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run start:dev -w apps/api",
+    "build:api": "npm run build -w apps/api"
+  }
+}
