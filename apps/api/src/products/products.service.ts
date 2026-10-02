@@ -2,6 +2,8 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
+import { UploadsService } from '../uploads/uploads.service';
+
 
 function slugify(text: string): string {
   return text
@@ -13,7 +15,11 @@ function slugify(text: string): string {
 
 @Injectable()
 export class ProductsService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private uploadsService: UploadsService,
+  ) {}
+  
 
   async create(dto: CreateProductDto) {
     const slug = await this.uniqueSlug(dto.name);
@@ -86,5 +92,20 @@ export class ProductsService {
       slug = `${base}-${++counter}`;
     }
     return slug;
+  }
+  async addImage(productId: string, file: Express.Multer.File) {
+    await this.findOne(productId);
+    const url = await this.uploadsService.uploadProductImage(file);
+    const position = await this.prisma.productImage.count({ where: { productId } });
+    return this.prisma.productImage.create({ data: { productId, url, position } });
+  }
+
+  async removeImage(productId: string, imageId: string) {
+    const image = await this.prisma.productImage.findUnique({ where: { id: imageId } });
+    if (!image || image.productId !== productId) {
+      throw new NotFoundException('Image not found');
+    }
+    await this.uploadsService.deleteByUrl(image.url);
+    return this.prisma.productImage.delete({ where: { id: imageId } });
   }
 }
