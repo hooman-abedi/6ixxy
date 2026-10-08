@@ -12,6 +12,7 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { IceType } from '@prisma/client';
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
@@ -25,8 +26,31 @@ export class ProductsController {
   constructor(private productsService: ProductsService) {}
 
   @Get()
-  findAll(@Query('categoryId') categoryId?: string, @Query('search') search?: string) {
-    return this.productsService.findAll(categoryId, search);
+  findAll(
+    @Query('categoryId') categoryId?: string,
+    @Query('search') search?: string,
+    @Query('brand') brand?: string,
+    @Query('flavor') flavor?: string,
+    @Query('iceType') iceType?: string,
+    @Query('minPrice') minPrice?: string,
+    @Query('maxPrice') maxPrice?: string,
+    @Query('inStock') inStock?: string,
+  ) {
+    return this.productsService.findAll({
+      categoryId,
+      search,
+      brand: brand ? brand.split(',').filter(Boolean) : undefined,
+      flavor: flavor ? flavor.split(',').filter(Boolean) : undefined,
+      iceType: iceType ? (iceType.split(',').filter(Boolean) as IceType[]) : undefined,
+      minPrice: minPrice ? Number(minPrice) : undefined,
+      maxPrice: maxPrice ? Number(maxPrice) : undefined,
+      inStock: inStock === 'true',
+    });
+  }
+
+  @Get('filters')
+  getFilterOptions(@Query('categoryId') categoryId?: string) {
+    return this.productsService.getFilterOptions(categoryId);
   }
 
   @Get(':id')

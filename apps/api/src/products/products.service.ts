@@ -1,9 +1,9 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { IceType, Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { UploadsService } from '../uploads/uploads.service';
-
 
 function slugify(text: string): string {
   return text
@@ -13,13 +13,23 @@ function slugify(text: string): string {
     .replace(/(^-|-$)/g, '');
 }
 
+interface FindAllOptions {
+  categoryId?: string;
+  search?: string;
+  brand?: string[];
+  flavor?: string[];
+  iceType?: IceType[];
+  minPrice?: number;
+  maxPrice?: number;
+  inStock?: boolean;
+}
+
 @Injectable()
 export class ProductsService {
   constructor(
     private prisma: PrismaService,
     private uploadsService: UploadsService,
   ) {}
-  
 
   async create(dto: CreateProductDto) {
     const slug = await this.uniqueSlug(dto.name);
@@ -32,11 +42,17 @@ export class ProductsService {
         stock: dto.stock ?? 0,
         categoryId: dto.categoryId,
         isActive: dto.isActive ?? true,
+        brand: dto.brand,
+        flavor: dto.flavor,
+        iceType: dto.iceType,
+        nicotineStrengthMg: dto.nicotineStrengthMg,
+        puffCount: dto.puffCount,
       },
     });
   }
 
-  findAll(categoryId?: string, search?: string) {
+  findAll(options: FindAllOptions = {}) {
+    const { categoryId, search, brand, flavor, iceType, minPrice, maxPrice, inStock } = options;
     return this.prisma.product.findMany({
       where: {
         isActive: true,
@@ -49,10 +65,48 @@ export class ProductsService {
               ],
             }
           : {}),
+        ...(brand?.length ? { brand: { in: brand } } : {}),
+        ...(flavor?.length ? { flavor: { in: flavor } } : {}),
+        ...(iceType?.length ? { iceType: { in: iceType } } : {}),
+        ...(minPrice !== undefined || maxPrice !== undefined
+          ? {
+              price: {
+                ...(minPrice !== undefined ? { gte: minPrice } : {}),
+                ...(maxPrice !== undefined ? { lte: maxPrice } : {}),
+              },
+            }
+          : {}),
+        ...(inStock ? { stock: { gt: 0 } } : {}),
       },
       include: { category: true, images: true },
       orderBy: { createdAt: 'desc' },
     });
+  }
+
+  // Powers the filter sidebar: what brands/flavors/price range actually exist
+  // right now (optionally scoped to one category), so the UI never offers a
+  // filter option with zero matching products.
+  async getFilterOptions(categoryId?: string) {
+    const where: Prisma.ProductWhereInput = {
+      isActive: true,
+      ...(categoryId ? { categoryId } : {}),
+    };
+
+    const [brands, flavors, priceAgg] = await Promise.all([
+      this.prisma.product.findMany({ where, select: { brand: true }, distinct: ['brand'] }),
+      this.prisma.product.findMany({ where, select: { flavor: true }, distinct: ['flavor'] }),
+      this.prisma.product.aggregate({ where, _min: { price: true }, _max: { price: true } }),
+    ]);
+
+    return {
+      brands: brands.map((p) => p.brand).filter((b): b is string => !!b).sort(),
+      flavors: flavors.map((p) => p.flavor).filter((f): f is string => !!f).sort(),
+      iceTypes: Object.values(IceType),
+      priceRange: {
+        min: priceAgg._min.price ? Number(priceAgg._min.price) : 0,
+        max: priceAgg._max.price ? Number(priceAgg._max.price) : 0,
+      },
+    };
   }
 
   async findOne(id: string) {
@@ -93,6 +147,7 @@ export class ProductsService {
     }
     return slug;
   }
+
   async addImage(productId: string, file: Express.Multer.File) {
     await this.findOne(productId);
     const url = await this.uploadsService.uploadProductImage(file);

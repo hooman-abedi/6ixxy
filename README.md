@@ -93,7 +93,7 @@ All endpoints live under `apps/api`. Auth uses a JWT bearer token from `POST /au
 
 - **Auth:** `POST /auth/login`, `GET /auth/me`
 - **Categories:** `GET /categories`, `GET /categories/:id`, `POST /categories` (OWNER), `PATCH /categories/:id` (OWNER), `DELETE /categories/:id` (OWNER)
-- **Products:** `GET /products?categoryId=&search=`, `GET /products/:id`, `POST /products` (OWNER), `PATCH /products/:id` (OWNER), `DELETE /products/:id` (OWNER)
+- **Products:** `GET /products?categoryId=&search=&brand=&flavor=&iceType=&minPrice=&maxPrice=&inStock=` (comma-separate multiple values for `brand`/`flavor`/`iceType`), `GET /products/filters?categoryId=` (distinct brands/flavors/ice types + live price range, used to build the filter UI), `GET /products/:id`, `POST /products` (OWNER), `PATCH /products/:id` (OWNER), `DELETE /products/:id` (OWNER)
 - **Product images:** `POST /products/:id/images` (OWNER, multipart file upload, stores to S3), `DELETE /products/:id/images/:imageId` (OWNER)
 - **Users:** `POST /users` (OWNER, creates a customer account and emails them a temp password), `GET /users` (OWNER), `DELETE /users/:id` (OWNER)
 - **Orders:** `POST /orders` (customer, validates/decrements stock, applies chosen coupons), `GET /orders/mine` (customer), `GET /orders` (OWNER), `GET /orders/:id`, `PATCH /orders/:id/status` (OWNER — issues the customer's next coupon the first time an order reaches COMPLETED)
@@ -111,7 +111,7 @@ Every completed order auto-issues the customer a new 5%-off coupon as its own ro
 2. ✅ Auth, categories, products (+search), owner-managed users, orders (+stock, +coupons), coupons, reviews, shop settings
 3. ✅ Real transactional email via Mailgun (invite emails)
 4. ✅ Product image uploads (AWS S3)
-5. 🔜 Website (Next.js)
+5. 🔄 Website (Next.js) — homepage + /shop page with full-stack product filtering (brand/flavor/ice type/price/stock) built. Still to do: product detail page, cart, checkout, account/auth pages
 6. Mobile app (Expo)
 7. Backend automated tests (Jest)
 8. Payments integration

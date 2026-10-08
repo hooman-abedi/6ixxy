@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0A0A0C;
+  --color-bg-raised: #131216;
+  --color-bg-card: #141317;
+  --color-text: #F4F3F6;
+  --color-text-dim: #A8A6AE;
+  --color-text-faint: #716F79;
+  --color-accent: #FF2E7E;
+  --color-accent-2: #3FF2D0;
+
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-manrope);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--color-accent); }
+  50% { box-shadow: 0 0 28px 4px var(--color-accent); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.6s ease-in-out infinite;
+}
