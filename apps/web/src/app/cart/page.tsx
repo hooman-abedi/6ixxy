@@ -28,8 +28,8 @@ export default function CartPage() {
         <div className="flex flex-col lg:flex-row gap-10">
           <div className="flex-1 flex flex-col gap-4">
             {items.map((item) => (
-              <div key={item.productId} className="flex gap-4 rounded-2xl border border-white/10 bg-bg-card p-4">
-                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-black/20">
+              <div key={item.productId} className="flex gap-4 rounded-2xl border border-text/10 bg-bg-card p-4">
+                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-bg-raised">
                   {item.image && <Image src={item.image} alt={item.name} fill className="object-cover" />}
                 </div>
                 <div className="flex-1 flex flex-col gap-1">
@@ -43,7 +43,7 @@ export default function CartPage() {
                       min={1}
                       value={item.quantity}
                       onChange={(e) => updateQuantity(item.productId, Number(e.target.value))}
-                      className="w-16 rounded-md border border-white/15 bg-bg px-2 py-1 text-sm text-text"
+                      className="w-16 rounded-md border border-text/15 bg-bg px-2 py-1 text-sm text-text"
                     />
                     <button onClick={() => removeItem(item.productId)} className="text-xs uppercase tracking-wide text-text-dim hover:text-accent transition-colors">
                       Remove
@@ -55,7 +55,7 @@ export default function CartPage() {
             ))}
           </div>
 
-          <div className="w-full lg:w-80 shrink-0 rounded-2xl border border-white/10 bg-bg-card p-6 h-fit">
+          <div className="w-full lg:w-80 shrink-0 rounded-2xl border border-text/10 bg-bg-card p-6 h-fit">
             <div className="flex justify-between text-sm text-text-dim mb-2">
               <span>Subtotal</span>
               <span className="text-text font-semibold">${subtotal.toFixed(2)}</span>

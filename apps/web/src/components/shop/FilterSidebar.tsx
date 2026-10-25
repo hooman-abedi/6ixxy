@@ -96,7 +96,7 @@ export default function FilterSidebar({ filterOptions }: { filterOptions: Filter
                   className={`rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wide border transition-colors ${
                     active
                       ? "bg-accent-2 border-accent-2 text-bg"
-                      : "border-white/15 text-text-dim hover:border-accent-2/60 hover:text-text"
+                      : "border-text/15 text-text-dim hover:border-accent-2/60 hover:text-text"
                   }`}
                 >
                   {type === "ICE" ? "❄ Ice" : "Regular"}
@@ -117,7 +117,7 @@ export default function FilterSidebar({ filterOptions }: { filterOptions: Filter
                   type="checkbox"
                   checked={activeBrands.includes(brand)}
                   onChange={() => toggleArrayValue("brand", brand)}
-                  className="h-4 w-4 rounded border-white/20 bg-transparent accent-accent"
+                  className="h-4 w-4 rounded border-text/20 bg-transparent accent-accent"
                 />
                 <span className="text-sm text-text-dim group-hover:text-text transition-colors">
                   {brand}
@@ -141,7 +141,7 @@ export default function FilterSidebar({ filterOptions }: { filterOptions: Filter
                   className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs transition-colors ${
                     active
                       ? "border-accent bg-accent/10 text-text"
-                      : "border-white/15 text-text-dim hover:border-white/30 hover:text-text"
+                      : "border-text/15 text-text-dim hover:border-text/30 hover:text-text"
                   }`}
                 >
                   <span
@@ -167,7 +167,7 @@ export default function FilterSidebar({ filterOptions }: { filterOptions: Filter
               placeholder={`$${filterOptions.priceRange.min}`}
               defaultValue={minPrice}
               onBlur={(e) => applyPriceRange(e.target.value, maxPrice)}
-              className="w-full rounded-md border border-white/15 bg-bg-card px-3 py-2 text-sm text-text placeholder:text-text-faint focus:border-accent-2 focus:outline-none"
+              className="w-full rounded-md border border-text/15 bg-bg-card px-3 py-2 text-sm text-text placeholder:text-text-faint focus:border-accent-2 focus:outline-none"
             />
             <span className="text-text-dim">—</span>
             <input
@@ -177,7 +177,7 @@ export default function FilterSidebar({ filterOptions }: { filterOptions: Filter
               placeholder={`$${filterOptions.priceRange.max}`}
               defaultValue={maxPrice}
               onBlur={(e) => applyPriceRange(minPrice, e.target.value)}
-              className="w-full rounded-md border border-white/15 bg-bg-card px-3 py-2 text-sm text-text placeholder:text-text-faint focus:border-accent-2 focus:outline-none"
+              className="w-full rounded-md border border-text/15 bg-bg-card px-3 py-2 text-sm text-text placeholder:text-text-faint focus:border-accent-2 focus:outline-none"
             />
           </div>
         </div>
@@ -189,7 +189,7 @@ export default function FilterSidebar({ filterOptions }: { filterOptions: Filter
             type="checkbox"
             checked={inStock}
             onChange={toggleInStock}
-            className="h-4 w-4 rounded border-white/20 bg-transparent accent-accent"
+            className="h-4 w-4 rounded border-text/20 bg-transparent accent-accent"
           />
           <span className="text-sm text-text-dim">In stock only</span>
         </label>
@@ -201,7 +201,7 @@ export default function FilterSidebar({ filterOptions }: { filterOptions: Filter
     <>
       <button
         onClick={() => setMobileOpen(true)}
-        className="lg:hidden mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-semibold uppercase tracking-wide text-text"
+        className="lg:hidden mb-4 inline-flex items-center gap-2 rounded-full border border-text/15 px-4 py-2 text-sm font-semibold uppercase tracking-wide text-text"
       >
         Filters {hasActiveFilters && <span className="h-2 w-2 rounded-full bg-accent" />}
       </button>
@@ -211,7 +211,7 @@ export default function FilterSidebar({ filterOptions }: { filterOptions: Filter
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-black/70" onClick={() => setMobileOpen(false)} />
-          <div className="absolute right-0 top-0 h-full w-[85%] max-w-sm overflow-y-auto bg-bg border-l border-white/10 p-6">
+          <div className="absolute right-0 top-0 h-full w-[85%] max-w-sm overflow-y-auto bg-bg border-l border-text/10 p-6">
             <div className="flex justify-end mb-4">
               <button
                 onClick={() => setMobileOpen(false)}

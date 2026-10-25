@@ -9,9 +9,9 @@ export default function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-bg-card transition-colors hover:border-accent-2/50"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-text/10 bg-bg-card transition-colors hover:border-accent-2/50"
     >
-      <div className="relative aspect-square w-full overflow-hidden bg-black/20">
+      <div className="relative aspect-square w-full overflow-hidden bg-bg-raised">
         {image ? (
           <Image
             src={image}
@@ -27,14 +27,14 @@ export default function ProductCard({ product }: { product: Product }) {
           {product.iceType && (
             <span
               className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${
-                product.iceType === "ICE" ? "bg-accent-2 text-bg" : "bg-white/90 text-bg"
+                product.iceType === "ICE" ? "bg-accent-2 text-bg" : "bg-bg-card text-text border border-text/10"
               }`}
             >
               {product.iceType === "ICE" ? "❄ Ice" : "Regular"}
             </span>
           )}
           {outOfStock && (
-            <span className="rounded-full bg-black/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
+            <span className="rounded-full bg-text/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
               Sold out
             </span>
           )}

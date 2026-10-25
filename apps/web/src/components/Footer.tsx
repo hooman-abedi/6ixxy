@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 
 const columns = [
   { title: "Shop", links: [["E-Liquids", "/categories/e-liquids"], ["Disposables", "/categories/disposables"], ["Pod Systems", "/categories/pod-systems"], ["Accessories", "/categories/accessories"]] },
@@ -9,12 +8,10 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="w-full bg-bg px-6 sm:px-10 pt-14">
-      <div className="mx-auto max-w-[1240px] grid gap-8 pb-10 border-b border-white/10 grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))]">
+    <footer className="w-full bg-bg px-6 sm:px-10 pt-14 border-t border-text/10">
+      <div className="mx-auto max-w-[1240px] grid gap-8 pb-10 border-b border-text/10 grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))]">
         <div>
-          <span className="inline-flex items-center bg-white rounded-md px-2.5 py-1 mb-3.5">
-            <Image src="/logo.png" alt="6ixxy vape" width={90} height={20} className="h-[18px] w-auto" />
-          </span>
+          <span className="font-display font-bold text-xl text-text mb-3.5 block">6ixxy<span className="text-accent">.</span></span>
           <p className="text-[13px] text-text-dim leading-relaxed max-w-[220px]">
             Curated vape flavors and hardware, picked up in store or shipped to your door.
           </p>
@@ -37,8 +34,8 @@ export function Footer() {
           <Link href="https://tiktok.com" aria-label="TikTok" className="hover:text-accent transition-colors">TikTok</Link>
         </div>
       </div>
-      <div className="w-full bg-bg-raised py-3.5 text-center">
-        <p className="max-w-[760px] mx-auto text-xs text-text-faint leading-relaxed">
+      <div className="w-full bg-text py-3.5 text-center">
+        <p className="max-w-[760px] mx-auto text-xs text-pink-pastel leading-relaxed">
           You must be 21+ (or the legal vaping age where you live) to purchase nicotine products from 6ixxy. By using this site you confirm you meet that requirement. These products contain nicotine, an addictive chemical.
         </p>
       </div>

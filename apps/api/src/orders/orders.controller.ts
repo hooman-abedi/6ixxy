@@ -31,8 +31,8 @@ export class OrdersController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.ordersService.findOne(id);
+  findOne(@CurrentUser() user: User, @Param('id') id: string) {
+    return this.ordersService.findOne(id, user);
   }
 
   @UseGuards(RolesGuard)

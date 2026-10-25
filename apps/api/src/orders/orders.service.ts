@@ -1,6 +1,6 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { OrderStatus, Prisma, Role } from '@prisma/client';
 import * as crypto from 'crypto';
-import { OrderStatus, Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CouponsService } from '../coupons/coupons.service';
 import { CreateOrderDto } from './dto/create-order.dto';
@@ -113,12 +113,15 @@ export class OrdersService {
     });
   }
 
-  async findOne(id: string) {
+  async findOne(id: string, requester?: { id: string; role: Role }) {
     const order = await this.prisma.order.findUnique({
       where: { id },
       include: { items: { include: { product: true } }, coupons: true },
     });
     if (!order) throw new NotFoundException('Order not found');
+    if (requester && requester.role !== 'OWNER' && order.userId !== requester.id) {
+      throw new ForbiddenException('Not your order');
+    }
     return order;
   }
 
