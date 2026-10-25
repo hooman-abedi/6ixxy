@@ -6,7 +6,7 @@ Monorepo for the 6ixxy vape shop: one backend API powering the Android app, iOS 
 
 Backend feature set is complete and verified end-to-end: auth, categories, products, owner-managed users, orders, coupons, reviews, shop settings, real transactional email via Mailgun, and product image uploads via AWS S3.
 
-The website is now underway. Design came first (a dark/neon look approved as a mockup before any code depended on it), then the homepage, then a `/shop` page with full-stack product filtering, then the site's shared infrastructure (types, API client, auth/cart, a UI kit), and now the product detail page with reviews. Checkout and the owner's admin pages are next.
+The website is now underway. Design came first (a dark/neon look approved as a mockup before any code depended on it), then the homepage, then a `/shop` page with full-stack product filtering, then the site's shared infrastructure (types, API client, auth/cart, a UI kit), then the product detail page with reviews, and checkout + order history/tracking. The homepage was then redesigned from that original dark/neon look to a bright, cream-background style inspired by Olipop — new color tokens, the Fredoka display font — and that same light theme was carried across every other page (shop, product, cart, checkout, orders, reviews). The owner's admin pages are next.
 
 For a plain-English walkthrough of how everything fits together (with real code examples for every pattern used, and a narrative of how the whole project was built), see the [Lesson Notebook](https://claude.ai/code/artifact/ce187f4d-75b8-4e08-8915-fa19c8d8b50d).
 
@@ -15,7 +15,7 @@ See `apps/api` for the backend and `apps/web` for the website. The mobile app (`
 ## Structure
 
 - `apps/api` — NestJS backend (REST API used by both the website and the mobile app)
-- `apps/web` — Next.js website (homepage, shop, cart, login/account, and product pages built; checkout and admin pages next)
+- `apps/web` — Next.js website (homepage, shop, cart, login/account, product, and checkout/order pages built, in a light/cream design; admin pages next)
 - `apps/mobile` — Expo (React Native) app, Android + iOS from one codebase (not started yet)
 - `packages/shared` — shared TypeScript types used across api/web/mobile
 
@@ -124,7 +124,7 @@ Every completed order auto-issues the customer a new 5%-off coupon as its own ro
 2. ✅ Auth, categories, products (+search), owner-managed users, orders (+stock, +coupons), coupons, reviews, shop settings
 3. ✅ Real transactional email via Mailgun (invite emails)
 4. ✅ Product image uploads (AWS S3)
-5. 🔄 Website (Next.js) — homepage, `/shop` (full-stack filtering), login/account/cart pages, shared infrastructure (`packages/shared` types, a full API client, auth/cart context, a UI kit), and the product detail page with reviews are built. Still to do: owner admin pages
+5. 🔄 Website (Next.js) — homepage, `/shop` (full-stack filtering), login/account/cart pages, shared infrastructure (`packages/shared` types, a full API client, auth/cart context, a UI kit), the product detail page with reviews, and checkout + order history/tracking are built, all in a light/cream design (redesigned from an earlier dark/neon direction). Still to do: owner admin pages
 6. Mobile app (Expo)
 7. Backend automated tests (Jest)
 8. Payments integration
