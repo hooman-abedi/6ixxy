@@ -53,6 +53,13 @@ export class ProductsController {
     return this.productsService.getFilterOptions(categoryId);
   }
 
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.OWNER)
+  @Get('admin/all')
+  findAllForAdmin() {
+    return this.productsService.findAllForAdmin();
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.productsService.findOne(id);

@@ -24,6 +24,15 @@ export interface Category {
   createdAt: string;
 }
 
+export interface Brand {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  categories: Category[];
+  createdAt: string;
+}
+
 export interface ProductImage {
   id: string;
   productId: string;
@@ -38,7 +47,8 @@ export interface Product {
   description: string | null;
   price: number | string;
   stock: number;
-  brand: string | null;
+  brandId: string | null;
+  brand: Brand | null;
   flavor: string | null;
   iceType: IceType | null;
   nicotineStrengthMg: number | null;

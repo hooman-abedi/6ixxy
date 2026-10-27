@@ -42,8 +42,7 @@ export default async function ProductPage({
 
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap gap-1.5">
-              {product.brand && <Badge tone="accent-2">{product.brand}</Badge>}
-              {product.iceType && (
+              {product.brand && <Badge tone="accent-2">{product.brand.name}</Badge>}              {product.iceType && (
                 <Badge tone={product.iceType === "ICE" ? "accent-2" : "neutral"}>
                   {product.iceType === "ICE" ? "❄ Ice" : "Regular"}
                 </Badge>

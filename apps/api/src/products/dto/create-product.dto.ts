@@ -38,7 +38,7 @@ export class CreateProductDto {
 
   @IsOptional()
   @IsString()
-  brand?: string;
+  brandId?: string;
 
   @IsOptional()
   @IsString()

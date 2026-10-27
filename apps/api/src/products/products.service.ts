@@ -42,12 +42,13 @@ export class ProductsService {
         stock: dto.stock ?? 0,
         categoryId: dto.categoryId,
         isActive: dto.isActive ?? true,
-        brand: dto.brand,
+        brandId: dto.brandId,
         flavor: dto.flavor,
         iceType: dto.iceType,
         nicotineStrengthMg: dto.nicotineStrengthMg,
         puffCount: dto.puffCount,
       },
+      include: { category: true, brand: true, images: true },
     });
   }
 
@@ -65,7 +66,7 @@ export class ProductsService {
               ],
             }
           : {}),
-        ...(brand?.length ? { brand: { in: brand } } : {}),
+        ...(brand?.length ? { brand: { name: { in: brand } } } : {}),
         ...(flavor?.length ? { flavor: { in: flavor } } : {}),
         ...(iceType?.length ? { iceType: { in: iceType } } : {}),
         ...(minPrice !== undefined || maxPrice !== undefined
@@ -78,7 +79,15 @@ export class ProductsService {
           : {}),
         ...(inStock ? { stock: { gt: 0 } } : {}),
       },
-      include: { category: true, images: true },
+      include: { category: true, brand: true, images: true },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
+    // Owner-only: every product regardless of isActive, for the admin list.
+  findAllForAdmin() {
+    return this.prisma.product.findMany({
+      include: { category: true, brand: true, images: true },
       orderBy: { createdAt: 'desc' },
     });
   }
@@ -92,15 +101,24 @@ export class ProductsService {
       ...(categoryId ? { categoryId } : {}),
     };
 
-    const [brands, flavors, priceAgg] = await Promise.all([
-      this.prisma.product.findMany({ where, select: { brand: true }, distinct: ['brand'] }),
-      this.prisma.product.findMany({ where, select: { flavor: true }, distinct: ['flavor'] }),
+    const [products, priceAgg] = await Promise.all([
+      this.prisma.product.findMany({
+        where,
+        select: { brand: { select: { name: true } }, flavor: true },
+      }),
       this.prisma.product.aggregate({ where, _min: { price: true }, _max: { price: true } }),
     ]);
 
+    const brands = Array.from(
+      new Set(products.map((p) => p.brand?.name).filter((b): b is string => !!b)),
+    ).sort();
+    const flavors = Array.from(
+      new Set(products.map((p) => p.flavor).filter((f): f is string => !!f)),
+    ).sort();
+
     return {
-      brands: brands.map((p) => p.brand).filter((b): b is string => !!b).sort(),
-      flavors: flavors.map((p) => p.flavor).filter((f): f is string => !!f).sort(),
+      brands,
+      flavors,
       iceTypes: Object.values(IceType),
       priceRange: {
         min: priceAgg._min.price ? Number(priceAgg._min.price) : 0,
@@ -112,7 +130,7 @@ export class ProductsService {
   async findOne(idOrSlug: string) {
     const product = await this.prisma.product.findFirst({
       where: { OR: [{ id: idOrSlug }, { slug: idOrSlug }] },
-      include: { category: true, images: true, reviews: true },
+      include: { category: true, brand: true, images: true, reviews: true },
     });
     if (!product) {
       throw new NotFoundException('Product not found');
@@ -126,7 +144,11 @@ export class ProductsService {
     if (dto.name) {
       data.slug = await this.uniqueSlug(dto.name, id);
     }
-    return this.prisma.product.update({ where: { id }, data });
+    return this.prisma.product.update({
+      where: { id },
+      data,
+      include: { category: true, brand: true, images: true },
+    });
   }
 
   async remove(id: string) {

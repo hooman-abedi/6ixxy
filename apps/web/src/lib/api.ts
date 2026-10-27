@@ -1,4 +1,7 @@
+export type { Product, ProductFilters, Brand, Category, FilterOptions } from "@6ixxy/shared";
+
 import type {
+  Brand,
   Category,
   Coupon,
   CreateOrderPayload,
@@ -72,6 +75,55 @@ export function getCategory(idOrSlug: string): Promise<Category> {
   return request(`/categories/${idOrSlug}`);
 }
 
+export function createCategory(
+  token: string,
+  payload: { name: string; description?: string }
+): Promise<Category> {
+  return request("/categories", { method: "POST", body: JSON.stringify(payload), token });
+}
+
+export function updateCategory(
+  token: string,
+  id: string,
+  payload: { name?: string; description?: string }
+): Promise<Category> {
+  return request(`/categories/${id}`, { method: "PATCH", body: JSON.stringify(payload), token });
+}
+
+export function deleteCategory(token: string, id: string): Promise<void> {
+  return request(`/categories/${id}`, { method: "DELETE", token });
+}
+
+// ---------- Brands ----------
+
+export function getBrands(categoryId?: string): Promise<Brand[]> {
+  const qs = categoryId ? `?categoryId=${categoryId}` : "";
+  return request(`/brands${qs}`);
+}
+
+export function getBrand(idOrSlug: string): Promise<Brand> {
+  return request(`/brands/${idOrSlug}`);
+}
+
+export function createBrand(
+  token: string,
+  payload: { name: string; description?: string; categoryIds?: string[] }
+): Promise<Brand> {
+  return request("/brands", { method: "POST", body: JSON.stringify(payload), token });
+}
+
+export function updateBrand(
+  token: string,
+  id: string,
+  payload: { name?: string; description?: string; categoryIds?: string[] }
+): Promise<Brand> {
+  return request(`/brands/${id}`, { method: "PATCH", body: JSON.stringify(payload), token });
+}
+
+export function deleteBrand(token: string, id: string): Promise<void> {
+  return request(`/brands/${id}`, { method: "DELETE", token });
+}
+
 // ---------- Products ----------
 
 function buildProductQuery(filters: ProductFilters): string {
@@ -99,6 +151,54 @@ export function getProduct(idOrSlug: string): Promise<Product> {
 export function getFilterOptions(categoryId?: string): Promise<FilterOptions> {
   const qs = categoryId ? `?categoryId=${categoryId}` : "";
   return request(`/products/filters${qs}`);
+}
+
+export function getAllProductsForAdmin(token: string): Promise<Product[]> {
+  return request("/products/admin/all", { token });
+}
+
+export function createProduct(
+  token: string,
+  payload: object
+): Promise<Product> {
+  return request("/products", { method: "POST", body: JSON.stringify(payload), token });
+}
+
+export function updateProduct(
+  token: string,
+  id: string,
+  payload: object
+): Promise<Product> {
+  return request(`/products/${id}`, { method: "PATCH", body: JSON.stringify(payload), token });
+}
+
+export function deleteProduct(token: string, id: string): Promise<void> {
+  return request(`/products/${id}`, { method: "DELETE", token });
+}
+
+export async function uploadProductImage(token: string, productId: string, file: File) {
+  const formData = new FormData();
+  formData.append("file", file);
+  const res = await fetch(`${API_URL}/products/${productId}/images`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+    body: formData,
+  });
+  if (!res.ok) {
+    let message = `Upload failed (${res.status})`;
+    try {
+      const body = await res.json();
+      if (body?.message) message = Array.isArray(body.message) ? body.message.join(", ") : body.message;
+    } catch {
+      // response had no JSON body
+    }
+    throw new ApiError(res.status, message);
+  }
+  return res.json();
+}
+
+export function deleteProductImage(token: string, productId: string, imageId: string): Promise<void> {
+  return request(`/products/${productId}/images/${imageId}`, { method: "DELETE", token });
 }
 
 // ---------- Orders ----------

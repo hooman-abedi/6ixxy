@@ -12,8 +12,8 @@ export default function ProductGrid({ products }: { products: Product[] }) {
   }
 
   return (
-    <div className="flex-1 grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-5">
-      {products.map((product) => (
+    <div className="flex-1 grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),280px))] gap-5">
+            {products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}
     </div>

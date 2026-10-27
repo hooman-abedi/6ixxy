@@ -42,8 +42,8 @@ export default function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-1 p-4">
-        {product.brand && (
-          <span className="text-[11px] uppercase tracking-[0.15em] text-accent-2">{product.brand}</span>
+                {product.brand && (
+          <span className="text-[11px] uppercase tracking-[0.15em] text-accent-2">{product.brand.name}</span>
         )}
         <h3 className="font-display font-bold text-text leading-snug">{product.name}</h3>
         {product.flavor && <span className="text-sm text-text-dim">{product.flavor}</span>}

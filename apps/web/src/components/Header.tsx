@@ -29,7 +29,12 @@ export function Header() {
             <Link href="/help" className="hover:text-accent transition-colors">Help</Link>
           </div>
           {user ? (
-            <Link href="/account" className="hover:text-accent transition-colors">Hi, {user.name.split(" ")[0]}</Link>
+            <div className="flex items-center gap-4">
+              {user.role === "OWNER" && (
+                <Link href="/admin/categories" className="hover:text-accent transition-colors">Admin</Link>
+              )}
+              <Link href="/account" className="hover:text-accent transition-colors">Hi, {user.name.split(" ")[0]}</Link>
+            </div>
           ) : (
             <Link href="/login" className="hover:text-accent transition-colors">Sign in</Link>
           )}

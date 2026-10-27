@@ -52,8 +52,25 @@ model Category {
   createdAt   DateTime  @default(now())
 
   products    Product[]
+  brands      Brand[]
 
   @@map("categories")
+}
+
+// Owner-created brands (e.g. Elf Bar, Lost Mary) - independent of category.
+// A brand can have products across multiple categories; it's the PRODUCT
+// that says which category it belongs to, not the brand.
+model Brand {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  createdAt   DateTime  @default(now())
+
+  products    Product[]
+  categories  Category[]
+
+  @@map("brands")
 }
 
 // categoryId is optional so a product can still show up in "all products" with no category
@@ -64,7 +81,8 @@ model Product {
   description         String?
   price               Decimal        @db.Decimal(10, 2)
   stock               Int            @default(0)
-  brand               String?
+  brandId             String?
+  brand               Brand?         @relation(fields: [brandId], references: [id])
   flavor              String?
   iceType             IceType?
   nicotineStrengthMg  Int?
