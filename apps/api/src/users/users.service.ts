@@ -50,6 +50,7 @@ export class UsersService {
         phone: true,
         role: true,
         isActive: true,
+        emailVerified: true,
         createdAt: true,
       },
       orderBy: { createdAt: 'desc' },

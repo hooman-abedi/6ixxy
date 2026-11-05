@@ -5,11 +5,11 @@ import { useAuth } from "@/lib/auth";
 import { useCart } from "@/lib/cart";
 
 const categories = [
-  { name: "E-Liquids", href: "/categories/e-liquids" },
   { name: "Disposables", href: "/categories/disposables" },
+  { name: "E-Liquid Collection", href: "/categories/e-liquid-collection" },
   { name: "Pod Systems", href: "/categories/pod-systems" },
-  { name: "Nic Salts", href: "/categories/nic-salts" },
-  { name: "Accessories", href: "/categories/accessories" },
+  { name: "Starter Kits", href: "/categories/starter-kits" },
+  { name: "Vape Kit", href: "/categories/vape-kit" },
 ];
 
 export function Header() {
@@ -28,15 +28,18 @@ export function Header() {
             <Link href="/orders/track" className="hover:text-accent transition-colors">Track your order</Link>
             <Link href="/help" className="hover:text-accent transition-colors">Help</Link>
           </div>
-          {user ? (
-            <div className="flex items-center gap-4">
-              {user.role === "OWNER" && (
-                <Link href="/admin/categories" className="hover:text-accent transition-colors">Admin</Link>
-              )}
-              <Link href="/account" className="hover:text-accent transition-colors">Hi, {user.name.split(" ")[0]}</Link>
-            </div>
-          ) : (
-            <Link href="/login" className="hover:text-accent transition-colors">Sign in</Link>
+            {user ? (
+              <div className="flex items-center gap-4">
+                {user.role === "OWNER" && (
+                  <Link href="/admin/categories" className="hover:text-accent transition-colors">Admin</Link>
+                )}
+                <Link href="/account" className="hover:text-accent transition-colors">Hi, {user.name.split(" ")[0]}</Link>
+              </div>
+            ) : (
+              <div className="flex items-center gap-4">
+                <Link href="/login" className="hover:text-accent transition-colors">Sign in</Link>
+                <Link href="/register" className="hover:text-accent transition-colors">Create account</Link>
+              </div>
           )}
         </div>
       </div>

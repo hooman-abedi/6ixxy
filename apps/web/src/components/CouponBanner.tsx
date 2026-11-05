@@ -20,8 +20,7 @@ export function CouponBanner() {
               <span className="font-bold text-[9px] tracking-wide">OFF</span>
             </div>
           </div>
-          <LinkButton href="/signup" variant="dark">Create a free account</LinkButton>
-        </div>
+          <LinkButton href="/register" variant="dark">Create a free account</LinkButton>        </div>
       </div>
     </section>
   );

@@ -65,6 +65,18 @@ export function getMe(token: string): Promise<User> {
   return request("/auth/me", { token });
 }
 
+export function register(payload: {
+  email: string;
+  password: string;
+  name: string;
+  phone?: string;
+}): Promise<{ message: string }> {
+  return request("/auth/register", { method: "POST", body: JSON.stringify(payload) });
+}
+
+export function verifyEmail(token: string): Promise<LoginResponse> {
+  return request("/auth/verify-email", { method: "POST", body: JSON.stringify({ token }) });
+}
 // ---------- Categories ----------
 
 export function getCategories(): Promise<Category[]> {

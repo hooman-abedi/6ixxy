@@ -2,13 +2,15 @@
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import type { User } from "@6ixxy/shared";
-import { login as apiLogin, getMe, ApiError } from "./api";
+import { login as apiLogin, register as apiRegister, verifyEmail as apiVerifyEmail, getMe, ApiError } from "./api";
 
 interface AuthContextValue {
   user: User | null;
   token: string | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
+  register: (payload: { email: string; password: string; name: string; phone?: string }) => Promise<void>;
+  verifyEmail: (token: string) => Promise<void>;
   logout: () => void;
 }
 
@@ -45,6 +47,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(me);
   }
 
+  async function register(payload: { email: string; password: string; name: string; phone?: string }) {
+    await apiRegister(payload);
+  }
+
+  async function verifyEmail(token: string) {
+    const res = await apiVerifyEmail(token);
+    localStorage.setItem(TOKEN_KEY, res.accessToken);
+    setToken(res.accessToken);
+    const me = await getMe(res.accessToken);
+    setUser(me);
+  }
+
   function logout() {
     localStorage.removeItem(TOKEN_KEY);
     setToken(null);
@@ -52,7 +66,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, token, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, token, loading, login, register, verifyEmail, logout }}>
       {children}
     </AuthContext.Provider>
   );

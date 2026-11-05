@@ -53,8 +53,8 @@ export default function LoginPage() {
         </form>
 
         <p className="mt-6 text-sm text-text-dim">
-          Don&apos;t have an account? Accounts are created by 6ixxy — check your email for an invite, or{" "}
-          <Link href="/help" className="text-accent-2 hover:underline">contact us</Link>.
+            Don&apos;t have an account?{" "}
+            <Link href="/register" className="text-accent-2 hover:underline">Create one</Link>.
         </p>
       </div>
     </main>
