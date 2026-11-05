@@ -5,7 +5,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { CouponsService } from '../coupons/coupons.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 
-function generateOrderNumber(): string {
+export function generateOrderNumber(): string {
   const stamp = Date.now().toString(36).toUpperCase();
   const random = crypto.randomBytes(2).toString('hex').toUpperCase();
   return `6IXXY-${stamp}-${random}`;

@@ -220,6 +220,13 @@ export function createOrder(token: string, payload: CreateOrderPayload): Promise
   return request("/orders", { method: "POST", body: JSON.stringify(payload), token });
 }
 
+export function createPaymentIntent(
+  token: string,
+  payload: CreateOrderPayload
+): Promise<{ orderId: string; clientSecret: string }> {
+  return request("/payments/create-intent", { method: "POST", body: JSON.stringify(payload), token });
+}
+
 export function getMyOrders(token: string): Promise<Order[]> {
   return request("/orders/mine", { token });
 }

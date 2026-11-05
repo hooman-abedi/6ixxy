@@ -3,7 +3,7 @@
 
 export type Role = "OWNER" | "CUSTOMER";
 export type OrderStatus = "PENDING" | "READY_FOR_PICKUP" | "COMPLETED" | "CANCELLED";
-export type IceType = "ICE" | "REGULAR";
+export type PaymentStatus = "PENDING" | "PAID" | "FAILED" | "REFUNDED";export type IceType = "ICE" | "REGULAR";
 
 export interface User {
   id: string;
@@ -12,6 +12,7 @@ export interface User {
   phone: string | null;
   role: Role;
   isActive: boolean;
+  emailVerified: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -29,6 +30,7 @@ export interface Brand {
   name: string;
   slug: string;
   description: string | null;
+  logoUrl: string | null;
   categories: Category[];
   createdAt: string;
 }
@@ -93,7 +95,11 @@ export interface Order {
   id: string;
   orderNumber: string;
   userId: string;
+  user?: Pick<User, "id" | "email" | "name">;
   status: OrderStatus;
+  paymentStatus: PaymentStatus;
+  paymentIntentId: string | null;
+  paidAt: string | null;
   subtotal: number | string;
   discountAmount: number | string;
   total: number | string;

@@ -17,6 +17,13 @@ const STATUS_LABEL: Record<Order["status"], string> = {
   CANCELLED: "Cancelled",
 };
 
+const PAYMENT_STATUS: Record<Order["paymentStatus"], { label: string; tone: "neutral" | "accent" | "accent-2" }> = {
+  PENDING: { label: "Payment pending", tone: "neutral" },
+  PAID: { label: "Paid", tone: "accent-2" },
+  FAILED: { label: "Payment failed", tone: "accent" },
+  REFUNDED: { label: "Refunded", tone: "neutral" },
+};
+
 export default function OrderDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { token, loading: authLoading } = useAuth();
@@ -70,10 +77,11 @@ export default function OrderDetailPage() {
     <main className="min-h-screen bg-bg text-text">
       <div className="mx-auto max-w-[800px] px-6 sm:px-10 py-12">
         <p className="text-xs uppercase tracking-[0.2em] text-accent-2 mb-2">Order {order.orderNumber}</p>
-        <div className="flex items-center gap-3 mb-8">
-          <h1 className="font-display text-3xl font-bold">Thanks for your order</h1>
-          <Badge tone="accent-2">{STATUS_LABEL[order.status]}</Badge>
-        </div>
+          <div className="flex items-center gap-3 mb-8 flex-wrap">
+            <h1 className="font-display text-3xl font-bold">Thanks for your order</h1>
+            <Badge tone="accent-2">{STATUS_LABEL[order.status]}</Badge>
+            <Badge tone={PAYMENT_STATUS[order.paymentStatus].tone}>{PAYMENT_STATUS[order.paymentStatus].label}</Badge>
+          </div>
 
         <div className="flex flex-col gap-3 mb-8">
           {order.items.map((item) => (

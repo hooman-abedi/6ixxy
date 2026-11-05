@@ -13,6 +13,7 @@ import { OrdersModule } from './orders/orders.module';
 import { CouponsModule } from './coupons/coupons.module';
 import { ReviewsModule } from './reviews/reviews.module';
 import { ShopSettingsModule } from './shop-settings/shop-settings.module';
+import { PaymentsModule } from './payments/payments.module';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { ShopSettingsModule } from './shop-settings/shop-settings.module';
     CouponsModule,
     ReviewsModule,
     ShopSettingsModule,
+    PaymentsModule,
   ],
   controllers: [AppController],
   providers: [
