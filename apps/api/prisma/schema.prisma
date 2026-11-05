@@ -68,6 +68,7 @@ model Brand {
   name        String    @unique
   slug        String    @unique
   description String?
+  logoUrl     String?
   createdAt   DateTime  @default(now())
 
   products    Product[]

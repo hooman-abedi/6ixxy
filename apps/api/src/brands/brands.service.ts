@@ -25,6 +25,7 @@ export class BrandsService {
       data: {
         name: dto.name,
         description: dto.description,
+        logoUrl: dto.logoUrl,
         slug,
         categories: dto.categoryIds?.length
           ? { connect: dto.categoryIds.map((id) => ({ id })) }

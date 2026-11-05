@@ -142,12 +142,20 @@ export default function AdminBrandsPage() {
       ) : (
         <div className="flex flex-col gap-2">
           {brands.map((brand) => (
-            <div
+                        <div
               key={brand.id}
               className="flex items-center justify-between rounded-2xl border border-text/10 bg-bg-card p-4"
             >
-              <div>
-                <p className="font-semibold">{brand.name}</p>
+              <div className="flex items-center gap-3">
+                {brand.logoUrl && (
+                  <img
+                    src={brand.logoUrl}
+                    alt={brand.name}
+                    className="h-10 w-10 object-contain rounded-md bg-white border border-text/10 p-1"
+                  />
+                )}
+                <div>
+                  <p className="font-semibold">{brand.name}</p>
                 {brand.description && (
                   <p className="text-sm text-text-dim">{brand.description}</p>
                 )}
@@ -159,6 +167,7 @@ export default function AdminBrandsPage() {
                 <p className="text-xs text-text-faint mt-1">/{brand.slug}</p>
               </div>
               <div className="flex gap-2">
+                </div>
                 <Button variant="ghost" onClick={() => startEdit(brand)}>
                   Edit
                 </Button>
