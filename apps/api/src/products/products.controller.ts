@@ -89,7 +89,17 @@ export class ProductsController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.OWNER)
   @Post(':id/images')
-  @UseInterceptors(FileInterceptor('file'))
+  @UseInterceptors(
+    FileInterceptor('file', {
+      limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
+      fileFilter: (_req, file, cb) => {
+        if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.mimetype)) {
+          return cb(new Error('Only JPEG, PNG, or WebP images are allowed'), false);
+        }
+        cb(null, true);
+      },
+    }),
+  )
   uploadImage(@Param('id') id: string, @UploadedFile() file: Express.Multer.File) {
     return this.productsService.addImage(id, file);
   }
