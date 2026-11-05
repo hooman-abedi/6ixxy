@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getShopSettings } from "@/lib/api";
 
 const columns = [
   { title: "Shop", links: [["Disposables", "/categories/disposables"], ["E-Liquid Collection", "/categories/e-liquid-collection"], ["Pod Systems", "/categories/pod-systems"], ["Starter Kits", "/categories/starter-kits"], ["Vape Kit", "/categories/vape-kit"]] },
@@ -6,7 +7,15 @@ const columns = [
   { title: "Company", links: [["About 6ixxy", "/about"], ["Privacy policy", "/privacy"], ["Terms of service", "/terms"], ["Age verification policy", "/age-policy"]] },
 ];
 
-export function Footer() {
+export async function Footer() {
+  const settings = await getShopSettings().catch(() => null);
+  const year = new Date().getFullYear();
+  const metaParts = [
+    `© ${year} ${settings?.name ?? "6ixxy"}`,
+    settings?.address,
+    settings?.hours,
+  ].filter(Boolean);
+
   return (
     <footer className="w-full bg-bg px-6 sm:px-10 pt-14 border-t border-text/10">
       <div className="mx-auto max-w-[1240px] grid gap-8 pb-10 border-b border-text/10 grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))]">
@@ -28,7 +37,7 @@ export function Footer() {
         ))}
       </div>
       <div className="mx-auto max-w-[1240px] py-5 flex justify-between items-center gap-3 flex-wrap text-xs text-text-faint">
-        <span>© 2026 6ixxy · [Your store address] · [Store hours]</span>
+        <span>{metaParts.join(" · ")}</span>
         <div className="flex gap-4">
           <Link href="https://instagram.com" aria-label="Instagram" className="hover:text-accent transition-colors">Instagram</Link>
           <Link href="https://tiktok.com" aria-label="TikTok" className="hover:text-accent transition-colors">TikTok</Link>

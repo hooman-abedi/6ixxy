@@ -8,6 +8,7 @@ import type {
   FilterOptions,
   LoginResponse,
   Order,
+  OrderStatus,
   Product,
   ProductFilters,
   Review,
@@ -227,6 +228,14 @@ export function getOrder(token: string, id: string): Promise<Order> {
   return request(`/orders/${id}`, { token });
 }
 
+export function getAllOrders(token: string): Promise<Order[]> {
+  return request("/orders", { token });
+}
+
+export function updateOrderStatus(token: string, id: string, status: OrderStatus): Promise<Order> {
+  return request(`/orders/${id}/status`, { method: "PATCH", body: JSON.stringify({ status }), token });
+}
+
 // ---------- Coupons ----------
 
 export function getMyCoupons(token: string): Promise<Coupon[]> {
@@ -246,10 +255,34 @@ export function createReview(
   return request("/reviews", { method: "POST", body: JSON.stringify(payload), token });
 }
 
+// ---------- Users ----------
+
+export function getUsers(token: string): Promise<User[]> {
+  return request("/users", { token });
+}
+
+export function createUser(
+  token: string,
+  payload: { email: string; name: string; phone?: string }
+): Promise<User> {
+  return request("/users", { method: "POST", body: JSON.stringify(payload), token });
+}
+
+export function deleteUser(token: string, id: string): Promise<void> {
+  return request(`/users/${id}`, { method: "DELETE", token });
+}
+
 // ---------- Shop settings ----------
 
 export function getShopSettings(): Promise<ShopSettings> {
   return request("/shop-settings");
+}
+
+export function updateShopSettings(
+  token: string,
+  payload: { name?: string; address?: string; phone?: string; email?: string; hours?: string }
+): Promise<ShopSettings> {
+  return request("/shop-settings", { method: "PATCH", body: JSON.stringify(payload), token });
 }
 
 export { API_URL };
