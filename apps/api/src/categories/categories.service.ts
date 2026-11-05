@@ -30,8 +30,10 @@ export class CategoriesService {
     return this.prisma.category.findMany({ orderBy: { name: 'asc' } });
   }
 
-  async findOne(id: string) {
-    const category = await this.prisma.category.findUnique({ where: { id } });
+  async findOne(idOrSlug: string) {
+    const category = await this.prisma.category.findFirst({
+      where: { OR: [{ id: idOrSlug }, { slug: idOrSlug }] },
+    });
     if (!category) {
       throw new NotFoundException('Category not found');
     }

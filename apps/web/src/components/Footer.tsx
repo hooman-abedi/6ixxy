@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const columns = [
-  { title: "Shop", links: [["E-Liquids", "/categories/e-liquids"], ["Disposables", "/categories/disposables"], ["Pod Systems", "/categories/pod-systems"], ["Accessories", "/categories/accessories"]] },
+  { title: "Shop", links: [["Disposables", "/categories/disposables"], ["E-Liquid Collection", "/categories/e-liquid-collection"], ["Pod Systems", "/categories/pod-systems"], ["Starter Kits", "/categories/starter-kits"], ["Vape Kit", "/categories/vape-kit"]] },
   { title: "Support", links: [["Track your order", "/orders/track"], ["Returns", "/returns"], ["Contact us", "/contact"], ["FAQ", "/faq"]] },
   { title: "Company", links: [["About 6ixxy", "/about"], ["Privacy policy", "/privacy"], ["Terms of service", "/terms"], ["Age verification policy", "/age-policy"]] },
 ];

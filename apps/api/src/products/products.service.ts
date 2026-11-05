@@ -104,7 +104,7 @@ export class ProductsService {
     const [products, priceAgg] = await Promise.all([
       this.prisma.product.findMany({
         where,
-        select: { brand: { select: { name: true } }, flavor: true },
+        select: { brand: { select: { name: true } }, flavor: true, iceType: true },
       }),
       this.prisma.product.aggregate({ where, _min: { price: true }, _max: { price: true } }),
     ]);
@@ -115,11 +115,14 @@ export class ProductsService {
     const flavors = Array.from(
       new Set(products.map((p) => p.flavor).filter((f): f is string => !!f)),
     ).sort();
+    const iceTypes = Array.from(
+      new Set(products.map((p) => p.iceType).filter((t): t is IceType => !!t)),
+    ).sort();
 
-    return {
+return {
       brands,
       flavors,
-      iceTypes: Object.values(IceType),
+      iceTypes,
       priceRange: {
         min: priceAgg._min.price ? Number(priceAgg._min.price) : 0,
         max: priceAgg._max.price ? Number(priceAgg._max.price) : 0,
